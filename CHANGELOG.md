@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2026-12-15
+
+### Added
+
+- Capture now runs a touch hit-target probe: `elementFromPoint` at the control centre and four points 20 px out, so an enlarged `::after` hit area counts as reachable while a neighbour stealing the outer ring is reported as a miss (`metrics.hitTargets`).
+
 ## [0.2.0] - 2026-10-31
 
 ### Added

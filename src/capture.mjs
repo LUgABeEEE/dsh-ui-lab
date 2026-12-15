@@ -313,6 +313,50 @@ export async function measurePage(page) {
         if (sizes.length === 0) return null
         return { count: sizes.length, min: Math.min(...sizes), under44: sizes.filter(size => size < 43.5).length }
       })(),
+      // Tap verification: sizes alone do not prove a finger can hit the control.
+      // Probe the centre and the four points 20px out (inside a 44px target) with
+      // elementFromPoint, so an enlarged ::after hit area counts and a control
+      // whose neighbours steal the outer ring does not.
+      hitTargets: (() => {
+        const selector = '[data-slot="main"] :is(button, [role="button"], input, select, textarea)'
+        const viewportWidth = window.innerWidth
+        const viewportHeight = window.innerHeight
+        let checked = 0
+        let miss = 0
+        const samples = []
+        for (const node of document.querySelectorAll(selector)) {
+          const style = getComputedStyle(node)
+          if (style.display === 'none' || style.visibility === 'hidden') continue
+          const box = node.getBoundingClientRect()
+          if (box.width === 0 && box.height === 0) continue
+          checked += 1
+          const centreX = box.left + box.width / 2
+          const centreY = box.top + box.height / 2
+          let hit = 0
+          let probed = 0
+          for (const [dx, dy] of [[0, 0], [20, 0], [-20, 0], [0, 20], [0, -20]]) {
+            const x = centreX + dx
+            const y = centreY + dy
+            if (x < 0 || y < 0 || x >= viewportWidth || y >= viewportHeight) continue
+            probed += 1
+            const element = document.elementFromPoint(x, y)
+            if (element !== null && (element === node || node.contains(element))) hit += 1
+          }
+          if (probed < 3 || hit === probed) continue
+          miss += 1
+          if (samples.length < 5) {
+            samples.push({
+              tag: node.tagName.toLowerCase(),
+              width: Math.round(box.width * 10) / 10,
+              height: Math.round(box.height * 10) / 10,
+              hit,
+              probed,
+            })
+          }
+        }
+        if (checked === 0) return null
+        return { checked, miss, samples }
+      })(),
       dedicatedMobileFrontend: window.__DSH_MOBILE_FRONTEND__ ?? null,
     }
   })
