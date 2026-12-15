@@ -48,7 +48,7 @@ dsh-ui-lab matrix --surface mobile --class tablet --open Todos --out .shots/todo
 The capture then also reports the panel box (`width`, `left`…`right`, whether the
 return bar rendered) and the touch targets inside it (how many, the smallest one,
 how many are under 44 px). Those columns land in `report.html` and `summary.json`,
-so a matrix answers "which proportions does this panel break at" directly.
+so a matrix answers "which proportions does this panel break at" directly. Since v0.2.2 the capture also runs a `hit` probe: it checks `elementFromPoint` at the centre and at four points 20 px out, so an enlarged `::after` hit area counts as reachable while a control whose neighbours steal its outer ring is reported as a miss.
 
 A collapsed drawer hides its rows; the tool opens it the way a person would and,
 if the label still does not match, prints the labels that *do* exist instead of
