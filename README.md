@@ -1,5 +1,7 @@
 # dsh-ui-lab
 
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 **A UI validation tool built for DSH.** Lay the same DeepSeek Harness surface
 across a wall of real device proportions and see exactly where it starts to
 break — on Linux or Windows, without picking up a phone.
