@@ -138,7 +138,7 @@ functional commits.
 ## Developer Certificate of Origin
 
 **No DCO sign-off is required.** We do not ask for `Signed-off-by:` lines. By
-submitting a contribution you agree that it is licensed under the project's MIT
+submitting a contribution you agree that it is licensed under the project's MIT + NO CLAUDE License (MITNC-1.0)
 license.
 
 ## Secrets and local state

@@ -298,4 +298,4 @@ git tag v0.1.1 && git push origin main v0.1.1
 
 ## 许可证
 
-MIT © 2026 LUgABeEEE。见 [LICENSE](LICENSE)。
+MIT + NO CLAUDE License（MITNC-1.0）© 2026 LUgABeEEE。见 [LICENSE](LICENSE)。
