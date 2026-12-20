@@ -51,7 +51,7 @@ test('required open-source documents exist', () => {
   }
 
   const license = read('LICENSE')
-  assert.match(license, /MIT License/)
+  assert.match(license, /MIT \+ NO CLAUDE License \(MITNC-1\.0\)/)
   assert.match(license, /2026/)
   assert.match(license, /LUgABeEEE/)
 

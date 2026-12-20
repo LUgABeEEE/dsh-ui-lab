@@ -390,4 +390,4 @@ the registry.
 
 ## License
 
-MIT © 2026 LUgABeEEE. See [LICENSE](LICENSE).
+MIT + NO CLAUDE License (MITNC-1.0) © 2026 LUgABeEEE. See [LICENSE](LICENSE).
